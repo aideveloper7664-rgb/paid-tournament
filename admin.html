@@ -3567,13 +3567,13 @@
             if (!user || adminStarted) return;
             try {
                 const snap = await get(ref(db, `admins/${user.uid}`));
-                if (snap.val() !== true) throw new Error('not-admin');
+                if (snap.val() !== true) throw new Error('admins/UID ki value = ' + JSON.stringify(snap.val()) + ' (boolean true chahiye)');
                 adminStarted = true;
                 adminLoginScreen.classList.add('hidden');
                 init();
             } catch (e) {
                 await signOut(auth);
-                showLoginError('\u274C Is account ko admin access nahi hai');
+                showLoginError('\u274C Admin access nahi hai | UID: ' + user.uid + ' | Wajah: ' + e.message);
             }
         });
 
