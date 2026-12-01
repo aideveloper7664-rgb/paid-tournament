@@ -49,9 +49,7 @@
 
     <!-- =====================================================
          ADMIN LOGIN SCREEN
-         Default credentials yahan change karo:
-         EMAIL    -> ADMIN_EMAIL variable (JS mein neeche)
-         PASSWORD -> ADMIN_PASSWORD variable (JS mein neeche)
+         Login Firebase Authentication se hota hai
          ===================================================== -->
     <div id="adminLoginScreen" class="fixed inset-0 z-[100] flex items-center justify-center" style="background: linear-gradient(135deg, #1a252f 0%, #2c3e50 50%, #1a252f 100%);">
         <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%); background-size: 20px 20px;"></div>
@@ -1171,6 +1169,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getDatabase, ref, set, push, onValue, remove, update, get } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
         // FIREBASE CONFIG - GAME X OVER
     const firebaseConfig = {
@@ -3552,22 +3551,35 @@
 
 
         // =====================================================
-        // ADMIN LOGIN — Default credentials yahan change karo
+        // ADMIN LOGIN — Firebase Authentication
+        // Admin wahi hai jiska UID database me admins/{uid} = true ho
         // =====================================================
-        const ADMIN_EMAIL    = "ibrarala786109@gmail.com";  // <-- Email yahan badlo
-        const ADMIN_PASSWORD = "@raja786";               // <-- Password yahan badlo
-        // =====================================================
-
+        const auth = getAuth(appInst);
         const adminLoginScreen = document.getElementById('adminLoginScreen');
-
-        const doAdminInit = () => {
-            adminLoginScreen.classList.add('hidden');
-            init();
+        const showLoginError = (msg) => {
+            const el = document.getElementById('adminLoginError');
+            el.textContent = msg;
+            el.classList.remove('hidden');
         };
+        let adminStarted = false;
 
-        window.adminLogout = () => {
+        onAuthStateChanged(auth, async (user) => {
+            if (!user || adminStarted) return;
+            try {
+                const snap = await get(ref(db, `admins/${user.uid}`));
+                if (snap.val() !== true) throw new Error('not-admin');
+                adminStarted = true;
+                adminLoginScreen.classList.add('hidden');
+                init();
+            } catch (e) {
+                await signOut(auth);
+                showLoginError('\u274C Is account ko admin access nahi hai');
+            }
+        });
+
+        window.adminLogout = async () => {
             if (confirm('Admin panel se logout karna hai?')) {
-                localStorage.removeItem('adminLoggedIn');
+                await signOut(auth);
                 location.reload();
             }
         };
@@ -3597,15 +3609,11 @@
                 return;
             }
 
-            if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-                localStorage.setItem('adminLoggedIn', '1');
-                doAdminInit();
-            } else {
-                errorEl.textContent = '\u274C Invalid email ya password';
-                errorEl.classList.remove('hidden');
+            signInWithEmailAndPassword(auth, email, password).catch(() => {
+                showLoginError('\u274C Invalid email ya password');
                 document.getElementById('adminLoginPassword').value = '';
                 document.getElementById('adminLoginPassword').focus();
-            }
+            });
         };
 
         document.getElementById('adminLoginPassword').addEventListener('keydown', (e) => {
@@ -3615,13 +3623,6 @@
             if (e.key === 'Enter') document.getElementById('adminLoginPassword').focus();
         });
 
-        // Check existing session
-        if (localStorage.getItem('adminLoggedIn')) {
-            doAdminInit();
-        }
-        // else login screen already visible
-
-
-    </script>
+        </script>
 </body>
 </html>
