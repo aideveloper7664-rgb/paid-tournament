@@ -3843,7 +3843,11 @@
                 content = `<div class="tournament-tabs animate-enter"><button class="tab-item active" data-status="upcoming">Upcoming</button><button class="tab-item" data-status="ongoing">🔴 Ongoing</button><button class="tab-item" data-status="completed" style="color:#FFD700;">🏆 Results</button><button class="tab-item" data-status="cancelled" style="color:#FF4444;">⛔ Cancelled</button></div><div id="tournamentsListContainerEl" class="animate-enter" style="animation-delay: 0.1s; padding-bottom: 80px;"></div>`;
             } else if (sectionId === 'match-details-section') {
                 const nm = normMatch(data);
-                const banner = nm.bannerUrl || data.gameImage || 'https://via.placeholder.com/600x300';
+                // Banner: match image -> game image -> backup
+                const games = _gamesCacheData ? Object.values(_gamesCacheData.val() || {}) : [];
+                const game = games.find(g => g && g.title && g.title === (data._catTitle || data.categoryId));
+                const gameImg = data.gameImage || game?.imageUrl || game?.image || '';
+                const banner = nm.bannerUrl || gameImg || 'https://placehold.co/600x300/151530/00E0FF?text=GAME+ZONE';
                 const title = nm.name;
                 const catTitle = data._catTitle || '';
 
@@ -3970,7 +3974,7 @@
                         <button class="md-back-btn" id="mdBackBtn"><i class="fas fa-arrow-left"></i></button>
                         <img src="${APP_ICON_URL}" alt="App Icon" style="width:40px;height:40px;border-radius:8px;margin-left:15px;">
                     </div>
-                    <img src="${banner}" class="md-banner" onerror="this.onerror=null;this.src='https://placehold.co/600x300/151530/00E0FF?text=GAME+ZONE';">
+                    <img src="${banner}" class="md-banner" data-alt="${gameImg}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt='';}else{this.onerror=null;this.src='https://placehold.co/600x300/151530/00E0FF?text=GAME+ZONE';}">
                     
                     <div class="md-title-overlay">
                         <h4 class="text-white-50 small text-uppercase mb-1" style="font-size:0.7rem;letter-spacing:2px;">Tournament &nbsp;<span style="color:#FFD700;background:rgba(255,215,0,0.15);padding:1px 7px;border-radius:8px;font-weight:700;">ID: #${(data.id || '').slice(-6).toUpperCase() || 'N/A'}</span></h4>
