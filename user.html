@@ -3021,10 +3021,10 @@
                                     <button type="button" class="login-method-btn active" id="loginMethodEmail" data-method="email" style="flex:1;padding:8px 4px;border:1px solid rgba(255,215,0,0.2);border-radius:10px;background:#100D00;color:#A0A0B8;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Poppins',sans-serif;">
                                         <i class="fas fa-envelope" style="display:block;font-size:1rem;margin-bottom:4px;"></i>Gmail
                                     </button>
-                                    <button type="button" class="login-method-btn" id="loginMethodPhone" data-method="phone" style="flex:1;padding:8px 4px;border:1px solid rgba(255,215,0,0.2);border-radius:10px;background:#100D00;color:#A0A0B8;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Poppins',sans-serif;">
+                                    <button type="button" class="login-method-btn" id="loginMethodPhone" data-method="phone" style="display:none;flex:1;padding:8px 4px;border:1px solid rgba(255,215,0,0.2);border-radius:10px;background:#100D00;color:#A0A0B8;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Poppins',sans-serif;">
                                         <i class="fas fa-mobile-alt" style="display:block;font-size:1rem;margin-bottom:4px;"></i>Number
                                     </button>
-                                    <button type="button" class="login-method-btn" id="loginMethodUsername" data-method="username" style="flex:1;padding:8px 4px;border:1px solid rgba(255,215,0,0.2);border-radius:10px;background:#100D00;color:#A0A0B8;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Poppins',sans-serif;">
+                                    <button type="button" class="login-method-btn" id="loginMethodUsername" data-method="username" style="display:none;flex:1;padding:8px 4px;border:1px solid rgba(255,215,0,0.2);border-radius:10px;background:#100D00;color:#A0A0B8;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Poppins',sans-serif;">
                                         <i class="fas fa-user" style="display:block;font-size:1rem;margin-bottom:4px;"></i>Username
                                     </button>
                                 </div>
@@ -5291,9 +5291,24 @@
         }
 
         let _gamesCacheData = null; // store raw data, not HTML (listeners need re-attach)
+        let _gamesLive = false;
+        // Live listener: admin game add/edit/delete kare to turant dikhe
+        function watchGameCategories() {
+            if (_gamesLive) return;
+            _gamesLive = true;
+            onValue(ref(db, 'categories'), snap => {
+                const el = getElement('gamesListEl');
+                _gamesCacheData = snap.exists() ? snap : null;
+                if (!el) return;
+                if (!renderGamesList(snap, el)) {
+                    el.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#A0A0B8;padding:30px;">No games added yet.</p>';
+                }
+            }, err => { _gamesLive = false; console.error('Games listener error:', err); });
+        }
         async function loadGameCategories() { 
             const list = getElement('gamesListEl'); 
             if (!list) return;
+            watchGameCategories();
             // Use cached data — re-render with listeners (innerHTML cache loses click events)
             if (_gamesCacheData) { renderGamesList(_gamesCacheData, list); return; }
             
@@ -5304,7 +5319,7 @@
                 </div>`).join('');
             
             try {
-                const paths = ['categories', 'games', 'gameCategories', 'Games', 'Categories'];
+                const paths = ['categories'];
                 let found = false;
                 for (const path of paths) {
                     const snap = await get(ref(db, path));
@@ -5357,9 +5372,9 @@
             const adminStatus = statusMap[status] || 'Upcoming';
 
             try {
-                // Try both 'matches/catTitle' and 'Matches/catTitle' paths
+                // Match list 'matches/catTitle' se
                 let snap = await get(ref(db, `matches/${catTitle}`));
-                if (!snap.exists()) snap = await get(ref(db, `Matches/${catTitle}`));
+                
                 if (!snap.exists()) {
                     // Try case-insensitive scan of all match nodes
                     const allMatchSnap = await get(ref(db, 'matches'));
