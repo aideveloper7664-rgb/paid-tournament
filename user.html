@@ -6081,7 +6081,7 @@
                     ${isCancelled ? '<div style="background:linear-gradient(90deg,#e53935,#b71c1c);color:white;text-align:center;padding:7px 6px;font-size:0.75rem;font-weight:700;letter-spacing:0.5px;">⛔ MATCH CANCELLED &nbsp;·&nbsp; <span style="font-size:0.7rem;font-weight:600;opacity:0.9;">↩️ Entry fee refunded</span></div>' : ''}
                     <div style="position:relative;">
                         ${resultBadge}${ongoingBadge}${bookedBadge}
-                        <img src="${bannerSrc}" class="t-banner-img" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
+                        <img src="${bannerSrc}" class="t-banner-img" data-alt="${defaultImage || ''}" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt='';}else{this.onerror=null;this.src='${FALLBACK_IMG}';}">
                     </div>
                     ${photoStripHtml}
                     <div class="t-content-body">
