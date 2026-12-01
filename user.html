@@ -1897,7 +1897,7 @@
             <div class="user-info" id="headerUserInfo">
                 <!-- App Icon in Header -->
                 <div class="user-avatar" id="headerAvatar">
-                    <img src="https://i.ibb.co/xtjKTCDW/image.png" 
+                    <img src="://i.ibb.co/xtjKTCDW/image.png" 
                          alt="App Icon" 
                          style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
                 </div>
@@ -1941,7 +1941,7 @@
                     <div id="sp-logo-ring2"></div>
                     <div id="sp-logo-ring"></div>
                     <div id="sp-logo-hex"></div>
-                    <img id="sp-logo-img" src="https://i.ibb.co/xtjKTCDW/image.png>
+                    <img id="sp-logo-img" src="://i.ibb.co/xtjKTCDW/image.png>
                 </div>
 
                 <!-- Brand name -->
@@ -2226,7 +2226,7 @@
         <div class="nav-fab-wrapper">
             <div class="nav-fab active" data-section="home-section" id="navHomeFab">
                 <!-- App Icon in Center Fab -->
-                <img src="https://i.ibb.co/xtjKTCDW/image.png" 
+                <img src="://i.ibb.co/xtjKTCDW/image.png" 
                      alt="App Icon" 
                      style="width: 45px; height: 45px; border-radius: 50%; object-fit: cover;">
             </div>
@@ -2240,9 +2240,9 @@
         </nav>
     </div>
     
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
     
     <script type="module">
         // ==========================================
@@ -2253,22 +2253,22 @@
         
         // Updated Support Links
         const SUPPORT_LINKS = {
-            whatsapp: "https://t.me/VICTORY_ARENA_ADMIN",
-            telegram: "https://t.me/VICTORY_ARENA_ADMIN",
-            instagram: "https://www.instagram.com/victory_arena?igsh=MXFuYnptZzdkNm82dQ==",
-            youtube: "https://www.youtube.com/@VictoryErena-j2v",
+            whatsapp: "://t.me/VICTORY_ARENA_ADMIN",
+            telegram: "://t.me/VICTORY_ARENA_ADMIN",
+            instagram: "://www.instagram.com/victory_arena?igsh=MXFuYnptZzdkNm82dQ==",
+            youtube: "://www.youtube.com/@VictoryErena-j2v",
             email: "arenavictory3@gmail.com",
             website: ""
         };
         
         // App Icon URL (Single source for all icons)
-        const APP_ICON_URL = "https://i.ibb.co/xtjKTCDW/image.png";
+        const APP_ICON_URL = "://i.ibb.co/xtjKTCDW/image.png";
         // ==========================================
 
        const firebaseConfig = {
   apiKey: "AIzaSyBBhMXIy4PSk2qKQtP0NhOSbHdpO6FSmYk",
   authDomain: "blueboxer-bd8fa.firebaseapp.com",
-  databaseURL: "https://blueboxer-bd8fa-default-rtdb.firebaseio.com",
+  databaseURL: "://blueboxer-bd8fa-default-rtdb.firebaseio.com",
   projectId: "blueboxer-bd8fa",
   storageBucket: "blueboxer-bd8fa.firebasestorage.app",
   messagingSenderId: "7710296112",
@@ -2276,24 +2276,24 @@
   measurementId: "G-6BVNKW93K9"
 };
 
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { initializeApp } from "://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
         import { 
             getDatabase, ref, get, set, push, serverTimestamp, 
             onValue, runTransaction, update, query, orderByChild, 
             equalTo, onChildAdded 
-        } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+        } from "://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
         import { 
             getAuth, onAuthStateChanged, createUserWithEmailAndPassword, 
             signInWithEmailAndPassword, signOut 
-        } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+        } from "://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
         import { 
             getStorage, ref as storageRef, uploadBytes, 
             getDownloadURL, deleteObject 
-        } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-storage.js";
+        } from "://www.gstatic.com/firebasejs/9.22.0/firebase-storage.js";
         // Add Firebase Messaging
         import { 
             getMessaging, getToken, onMessage, isSupported, deleteToken 
-        } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging.js";
+        } from "://www.gstatic.com/firebasejs/9.22.0/firebase-messaging.js";
 
         let app, db, auth, storage, messaging;
         try { 
@@ -2529,7 +2529,7 @@
                             image: notification.icon || APP_ICON_URL
                         },
                         data: {
-                            clickUrl: notification.url || 'https://hsytesports.in',
+                            clickUrl: notification.url || '://hsytesports.in',
                             timestamp: notification.timestamp.toString()
                         }
                     });
@@ -2550,7 +2550,7 @@
             const body = payload.notification?.body || payload.data?.body || '';
             const icon = payload.notification?.icon || payload.data?.icon || APP_ICON_URL;
             const image = payload.notification?.image || payload.data?.image;
-            const clickUrl = payload.data?.clickUrl || 'https://hsytesports.in';
+            const clickUrl = payload.data?.clickUrl || '://hsytesports.in';
             
             // Create notification
             if (Notification.permission === 'granted') {
@@ -3667,8 +3667,8 @@
                     if (tutSnap.exists()) {
                         const tuts = Object.values(tutSnap.val());
                         tutorialsHtml = tuts.map(t => {
-                            const ytId = (t.link || '').replace('https://youtu.be/', '').replace('https://www.youtube.com/watch?v=', '').split('&')[0];
-                            const thumb = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '';
+                            const ytId = (t.link || '').replace('://youtu.be/', '').replace('://www.youtube.com/watch?v=', '').split('&')[0];
+                            const thumb = ytId ? `://img.youtube.com/vi/${ytId}/hqdefault.jpg` : '';
                             return `
                             <a href="${t.link || '#'}" target="_blank" style="display:flex;gap:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:14px;text-decoration:none;margin-bottom:12px;align-items:center;" class="animate-enter">
                                 ${thumb ? `<img src="${thumb}" style="width:90px;height:60px;object-fit:cover;border-radius:10px;flex-shrink:0;">` : `<div style="width:90px;height:60px;background:#141432;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;"><i class="fab fa-youtube" style="color:#FF0000;font-size:1.6rem;"></i></div>`}
@@ -3746,7 +3746,7 @@
                     <div class="payment-qr-card animate-pop" style="position:relative;">
                         <div class="pay-header" style="margin-bottom:12px;">
                             <div class="upi-logo-box">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI">
+                                <img src="://upload.wikimedia.org/wikipedia/commons/e/e1/UPI-Logo-vector.svg" alt="UPI">
                             </div>
                             <div class="pay-info">
                                 <p class="mb-0 text-secondary" style="font-size:0.75rem">Paying to</p>
