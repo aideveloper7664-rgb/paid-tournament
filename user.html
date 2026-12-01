@@ -4002,7 +4002,15 @@
                         <div id="tab-about" class="tab-content-area active">
                             <div class="md-section-title">ABOUT MATCH</div>
                             <div class="md-text-block" style="white-space:pre-wrap;word-break:break-word;">
-                                ${(data.aboutMatch || data.rules || 'No details specified.').replace(/\n/g,'<br>').replace(/  /g,'&nbsp;&nbsp;')}
+                                ${([data.aboutMatch, typeof data.rules === 'string' ? data.rules : [
+                                    data.rules?.minIdLevel && data.rules?.idLevelRequired ? '• Minimum ID Level: ' + data.rules.minIdLevel : '',
+                                    data.rules?.teamupAllowed ? '• Team-up allowed' : '',
+                                    data.rules?.hackersBan ? '• Hackers banned' : '',
+                                    data.rules?.thirdPartyBan ? '• Third-party apps banned' : '',
+                                    data.rules?.emulatorBan ? '• Emulator not allowed' : '',
+                                    data.rules?.vpnBan ? '• VPN not allowed' : '',
+                                    data.rules?.ruleNote || ''
+                                ].filter(Boolean).join('\n')].filter(Boolean).map(String).join('\n\n') || 'No details specified.').replace(/\n/g,'<br>').replace(/  /g,'&nbsp;&nbsp;')}
                             </div>
                         </div>
                         <div id="tab-prizes" class="tab-content-area">${prizesHtml}</div>
